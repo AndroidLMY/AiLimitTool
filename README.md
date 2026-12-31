@@ -2,6 +2,7 @@
 
 <p align="center">在 macOS 菜单栏查看 Codex 套餐、剩余额度和重置时间。</p>
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="LICENSE">MIT</a></p>
+<p align="center"><a href="https://github.com/AndroidLMY/AiLimitTool/releases/download/v1.0.0/AiLimitTool-1.0.0-universal.dmg"><strong>下载 macOS 通用版 DMG · 1.0.0</strong></a> · <a href="https://github.com/AndroidLMY/AiLimitTool/releases/tag/v1.0.0">版本说明</a></p>
 
 <p align="center">
   <img src="docs/images/preview.png" width="536" alt="AiLimitTool 菜单栏显示 Pro 和 5 小时剩余 34%，展开后可见每周剩余 72% 和各自的重置时间">
@@ -11,15 +12,26 @@
 
 写代码时，抬头就能看到当前还剩多少 Codex 额度。点击菜单栏，查看每个周期的剩余百分比、下次重置时间和倒计时。应用常驻菜单栏，不占用 Dock。
 
+## 下载安装
+
+1. [下载 AiLimitTool 1.0.0](https://github.com/AndroidLMY/AiLimitTool/releases/download/v1.0.0/AiLimitTool-1.0.0-universal.dmg)。同一个 DMG 适用于 Apple Silicon 和 Intel Mac，需 macOS 13 或更高版本。
+2. 打开 DMG，将 **AiLimitTool** 拖到 **Applications（应用程序）**，然后推出磁盘映像。
+3. 从「应用程序」启动 AiLimitTool，在屏幕顶部的菜单栏查看额度。安装 DMG 版无需 Xcode。
+
+此版本采用临时签名，尚未通过 Apple 公证，macOS 可能阻止首次打开。可查看 [Apple 安全说明](https://support.apple.com/zh-cn/102445)，或自行从源码构建。
+
+如需校验下载文件，将 [SHA-256 校验文件](https://github.com/AndroidLMY/AiLimitTool/releases/download/v1.0.0/AiLimitTool-1.0.0-universal.dmg.sha256) 和 DMG 放在同一目录，在该目录运行 `shasum -a 256 -c AiLimitTool-1.0.0-universal.dmg.sha256`。
+
 ## 使用前准备
 
-- 运行需要 macOS 13 或更高版本。macOS 26 及以上使用原生液态玻璃，较早版本使用系统毛玻璃。当前应用界面为简体中文。
-- 从源码构建需要 Xcode 26 或更高版本及其 macOS SDK。工程使用 Swift、SwiftUI 和 AppKit，没有第三方 Swift 包依赖。
+- macOS 26 及以上使用原生液态玻璃，较早版本使用系统毛玻璃。当前应用界面为简体中文。
 - 安装 [Codex CLI](https://developers.openai.com/codex/cli/)，使用 ChatGPT 账号登录。应用也会查找桌面应用内附的 CLI。仅使用 API 密钥无法查询 ChatGPT 套餐额度。
 
 如果通过终端安装了 Codex CLI，可运行 `codex login status` 查看登录状态。尚未登录时运行 `codex login`，选择 ChatGPT 登录。
 
-## 构建与启动
+## 从源码构建
+
+需要 Xcode 26 或更高版本及其 macOS SDK。工程使用 Swift、SwiftUI 和 AppKit，没有第三方 Swift 包依赖。
 
 通过 GitHub 的 **Code → Download ZIP** 下载并解压源码，或用 Git 克隆仓库。在包含 `Package.swift` 的工程根目录运行以下命令。
 
@@ -29,6 +41,8 @@ open dist/AiLimitTool.app
 ```
 
 脚本会生成本机临时签名的应用并校验签名。若要登录时自动启动，建议先将应用移到「应用程序」，再从该位置打开并启用开关。开发时可直接用 Xcode 打开 `Package.swift`。
+
+运行 `./Scripts/build-dmg.sh` 可在 `dist/` 中生成通用版 DMG 和 SHA-256 校验文件。
 
 ## 选择菜单栏显示的周期
 

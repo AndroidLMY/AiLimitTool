@@ -23,8 +23,15 @@ if [[ -e "$app" ]]; then
     fi
 fi
 
-swift build --scratch-path "$scratch" -c release --product AiLimitTool
-bin="$(swift build --scratch-path "$scratch" -c release --show-bin-path)"
+build_args=(--scratch-path "$scratch" -c release)
+if [[ ${1:-} == --universal && $# == 1 ]]; then
+    build_args+=(--arch arm64 --arch x86_64)
+elif [[ $# != 0 ]]; then
+    echo "Usage: $0 [--universal]" >&2
+    exit 2
+fi
+swift build "${build_args[@]}" --product AiLimitTool
+bin="$(swift build "${build_args[@]}" --show-bin-path)"
 mkdir -p "$root/dist"
 stage="$(mktemp -d "$root/dist/.packaging.XXXXXXXX")"
 next="$stage/AiLimitTool.app"
